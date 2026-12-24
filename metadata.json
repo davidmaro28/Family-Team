@@ -1,0 +1,6 @@
+{
+  "name": "FamilyTeam",
+  "description": "Tareas de casa con igualdad. Organiza las tareas del hogar, equilibra la carga laboral y de autocuidado en pareja, canjea Family Points por favores y motiva a los peques con estrellas y metas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

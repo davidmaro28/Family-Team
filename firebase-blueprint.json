@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "Household": {
+      "title": "Household",
+      "description": "Private household group visible only to its creator and invited adult members.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Display name of the household" },
+        "ownerUid": { "type": "string", "description": "UID of the creator" },
+        "memberUids": { "type": "array", "description": "Bounded list of authorized adult UIDs" },
+        "memberProfiles": { "type": "object", "description": "Map of UID to display name, initial, colorHex" },
+        "inviteCode": { "type": "string", "description": "Current unguessable invitation token" },
+        "pendingInviteCode": { "type": "string", "description": "Optional token used during join verification" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["name", "ownerUid", "memberUids", "memberProfiles", "inviteCode", "createdAt", "updatedAt"]
+    },
+    "HouseholdInvite": {
+      "title": "HouseholdInvite",
+      "description": "Lookup-by-ID invitation token granting access to join a specific household.",
+      "type": "object",
+      "properties": {
+        "householdId": { "type": "string" },
+        "householdName": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["householdId", "householdName", "createdByUid", "active", "createdAt", "updatedAt"]
+    },
+    "HouseholdTask": {
+      "title": "HouseholdTask",
+      "description": "Pre-designed or custom household chore or neutral self-care activity.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["COCINA", "LIMPIEZA", "ROPA", "COMPRAS_GESTION", "CARGA_MENTAL", "CUIDADO_FAMILIAR", "HOGAR_MASCOTAS", "NEUTRA_AUTOCUIDADO"] },
+        "iconName": { "type": "string" },
+        "pointsPerHour": { "type": "number" },
+        "neutral": { "type": "boolean" },
+        "custom": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "iconName", "pointsPerHour", "neutral", "custom", "archived", "createdAt", "updatedAt"]
+    },
+    "TaskLog": {
+      "title": "TaskLog",
+      "description": "Completed household task or neutral self-care session with point snapshot.",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string" },
+        "taskName": { "type": "string" },
+        "category": { "type": "string" },
+        "memberUid": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "dayOfWeek": { "type": "integer" },
+        "minutes": { "type": "integer" },
+        "pointsPerHourSnapshot": { "type": "number" },
+        "pointsAwarded": { "type": "number" },
+        "neutral": { "type": "boolean" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["taskId", "taskName", "category", "memberUid", "dateKey", "dayOfWeek", "minutes", "pointsPerHourSnapshot", "pointsAwarded", "neutral", "createdAt", "updatedAt"]
+    },
+    "WorkSchedule": {
+      "title": "WorkSchedule",
+      "description": "Per-adult weekly paid work hours, optional summer schedule, and weekly vacation prompt tracker.",
+      "type": "object",
+      "properties": {
+        "memberUid": { "type": "string" },
+        "weeklyHours": { "type": "object" },
+        "summerEnabled": { "type": "boolean" },
+        "summerStart": { "type": "string" },
+        "summerEnd": { "type": "string" },
+        "summerWeeklyHours": { "type": "object" },
+        "lastVacationPromptWeek": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUid", "weeklyHours", "summerEnabled", "summerStart", "summerEnd", "summerWeeklyHours", "createdAt", "updatedAt"]
+    },
+    "VacationDay": {
+      "title": "VacationDay",
+      "description": "Shared household holiday, personal vacation day, or single-day work hours override.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string" },
+        "type": { "type": "string", "enum": ["FESTIVO_HOGAR", "VACACIONES_PERSONAL", "EXCEPCION_HORAS"] },
+        "memberUid": { "type": "string" },
+        "overrideHours": { "type": "number" },
+        "label": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "type", "overrideHours", "label", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "DelegationSuggestion": {
+      "title": "DelegationSuggestion",
+      "description": "Friendly chore swap or delegation proposal between adult household members.",
+      "type": "object",
+      "properties": {
+        "taskName": { "type": "string" },
+        "fromUid": { "type": "string" },
+        "toUid": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDIENTE", "ACEPTADA", "DESCARTADA"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["taskName", "fromUid", "toUid", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "FavorReward": {
+      "title": "FavorReward",
+      "description": "Redeemable Family Points favor catalog entry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["TIEMPO_LIBRE", "CUIDADO_EXTRA"] },
+        "pointsCost": { "type": "number" },
+        "iconName": { "type": "string" },
+        "custom": { "type": "boolean" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "pointsCost", "iconName", "custom", "archived", "createdAt", "updatedAt"]
+    },
+    "FavorRedemption": {
+      "title": "FavorRedemption",
+      "description": "Voucher created when an adult redeems or returns a Family Points favor.",
+      "type": "object",
+      "properties": {
+        "rewardId": { "type": "string" },
+        "rewardName": { "type": "string" },
+        "requesterUid": { "type": "string" },
+        "providerUid": { "type": "string" },
+        "pointsCostSnapshot": { "type": "number" },
+        "targetDate": { "type": "string" },
+        "note": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDIENTE", "ACEPTADO", "DISFRUTADO", "CANCELADO"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rewardId", "rewardName", "requesterUid", "providerUid", "pointsCostSnapshot", "status", "createdAt", "updatedAt"]
+    },
+    "KidProfile": {
+      "title": "KidProfile",
+      "description": "Child member without a Google account participating in the separate stars and goals section.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "pronounLabel": { "type": "string", "enum": ["NINO", "NINA", "NINE"] },
+        "colorHex": { "type": "string" },
+        "avatarIcon": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "pronounLabel", "colorHex", "avatarIcon", "createdAt", "updatedAt"]
+    },
+    "KidTask": {
+      "title": "KidTask",
+      "description": "Age-appropriate task template awarding stars to kids.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "starsReward": { "type": "integer" },
+        "iconName": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "starsReward", "iconName", "archived", "createdAt", "updatedAt"]
+    },
+    "KidLog": {
+      "title": "KidLog",
+      "description": "Completed kid chore earning stars.",
+      "type": "object",
+      "properties": {
+        "kidId": { "type": "string" },
+        "kidTaskId": { "type": "string" },
+        "taskName": { "type": "string" },
+        "starsAwarded": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "loggedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kidId", "kidTaskId", "taskName", "starsAwarded", "dateKey", "loggedByUid", "createdAt"]
+    },
+    "KidGoal": {
+      "title": "KidGoal",
+      "description": "Reward goal unlocked with kid stars.",
+      "type": "object",
+      "properties": {
+        "kidId": { "type": "string" },
+        "title": { "type": "string" },
+        "starsRequired": { "type": "integer" },
+        "redeemed": { "type": "boolean" },
+        "redeemedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["kidId", "title", "starsRequired", "redeemed", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/households/{householdId}": { "schema": "Household", "description": "Private household groups" },
+    "/householdInvites/{inviteCode}": { "schema": "HouseholdInvite", "description": "Exact-token household invitations" },
+    "/households/{householdId}/tasks/{taskId}": { "schema": "HouseholdTask", "description": "Household chore & neutral activity catalog" },
+    "/households/{householdId}/taskLogs/{logId}": { "schema": "TaskLog", "description": "Logged chore & neutral activity sessions" },
+    "/households/{householdId}/workSchedules/{memberUid}": { "schema": "WorkSchedule", "description": "Weekly & summer work schedules" },
+    "/households/{householdId}/vacationDays/{dayId}": { "schema": "VacationDay", "description": "Holidays, vacations, and daily overrides" },
+    "/households/{householdId}/suggestions/{suggestionId}": { "schema": "DelegationSuggestion", "description": "Friendly delegation proposals" },
+    "/households/{householdId}/favorRewards/{rewardId}": { "schema": "FavorReward", "description": "Family Points favor catalog" },
+    "/households/{householdId}/favorRedemptions/{redemptionId}": { "schema": "FavorRedemption", "description": "Redeemed Family Points vouchers" },
+    "/households/{householdId}/kids/{kidId}": { "schema": "KidProfile", "description": "Child profiles without Google accounts" },
+    "/households/{householdId}/kidTasks/{kidTaskId}": { "schema": "KidTask", "description": "Child task catalog" },
+    "/households/{householdId}/kidLogs/{kidLogId}": { "schema": "KidLog", "description": "Completed child tasks" },
+    "/households/{householdId}/kidGoals/{kidGoalId}": { "schema": "KidGoal", "description": "Child star goals and rewards" }
+  }
+}

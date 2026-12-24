@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — FamilyTeam</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f9f8;
+      --card: #ffffff;
+      --text: #162220;
+      --muted: #4b5d5a;
+      --accent: #185f56;
+      --accent-soft: #e3f1ee;
+      --border: #d5e2df;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1715;
+        --card: #162220;
+        --text: #e9f2f0;
+        --muted: #a4b7b3;
+        --accent: #6ec4b7;
+        --accent-soft: #1d3531;
+        --border: #263b37;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+    h2 {
+      margin: 26px 0 8px;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    p, li { color: var(--muted); }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); font-weight: 600; }
+    .meta { font-size: 0.9rem; color: var(--muted); margin: 0; }
+    .highlight {
+      background: var(--accent-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 18px 0;
+      color: var(--text);
+      font-weight: 500;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">FamilyTeam · Tareas de casa con igualdad</span>
+      <h1>Política de Privacidad</h1>
+      <p class="meta">Última actualización: 24 de diciembre de 2026</p>
+    </header>
+
+    <div class="highlight">
+      En FamilyTeam recopilamos únicamente los datos mínimos imprescindibles para que puedas coordinar las tareas del hogar de forma privada, sin publicidad ni rastreo.
+    </div>
+
+    <h2>1. Responsable y contacto</h2>
+    <p>
+      Si tienes cualquier pregunta sobre esta política o deseas ejercer tus derechos de acceso, rectificación o eliminación de datos, puedes escribir a:
+      <a href="mailto:davidmaro28@gmail.com">davidmaro28@gmail.com</a>.
+    </p>
+
+    <h2>2. Inicio de sesión y autenticación (OAuth)</h2>
+    <p>
+      FamilyTeam utiliza <strong>Google Sign-In mediante OAuth</strong> (a través de Android Credential Manager y Firebase Authentication). No creamos ni almacenamos contraseñas, números de teléfono ni solicitamos permisos adicionales de tu cuenta de Google (no accedemos a Drive, Gmail, Calendar ni Contactos).
+    </p>
+
+    <h2>3. Datos que recopilamos y para qué se usan</h2>
+    <ul>
+      <li><strong>Identificador y perfil básico del hogar:</strong> el identificador único de autenticación (UID), un nombre visible editable (por defecto tu nombre de pila o «Miembro»), su inicial y un color. <strong>No guardamos tu dirección de correo electrónico ni tu foto de perfil en la base de datos de FamilyTeam.</strong></li>
+      <li><strong>Datos del hogar que tú registras:</strong> nombre del hogar, catálogo de tareas, tiempos dedicados, tareas extraordinarias pendientes, horarios laborales, días de excepción/vacaciones, propuestas de reparto y Family Points.</li>
+      <li><strong>Perfiles infantiles opcionales (sin cuenta):</strong> si decides añadir peques, solo se guarda un nombre corto, un avatar, un color, estrellas y metas. Los menores no necesitan cuenta de Google.</li>
+      <li><strong>Preferencia de tema (local):</strong> el ajuste de modo día/noche/sistema se almacena exclusivamente en tu dispositivo.</li>
+    </ul>
+
+    <h2>4. Análisis opcional con inteligencia artificial</h2>
+    <p>
+      Solo cuando un miembro pulsa expresamente «Analizar con IA», la aplicación envía un resumen del periodo (nombres visibles, categorías y totales de horas/carga) mediante Firebase AI Logic (Gemini) para ofrecer sugerencias de reparto equilibrado. No se envía tu correo electrónico ni datos de contacto.
+    </p>
+
+    <h2>5. Seguridad y privacidad del hogar</h2>
+    <ul>
+      <li>Los datos se transmiten cifrados mediante HTTPS/TLS y se almacenan en Google Cloud Firestore con reglas de seguridad que impiden el acceso a cualquier persona ajena al hogar.</li>
+      <li>El acceso a cada hogar es 100% privado mediante código de invitación revocable.</li>
+      <li>FamilyTeam no muestra publicidad, no vende datos y no utiliza herramientas de rastreo ni analítica de terceros.</li>
+      <li>El único permiso de Android declarado por la aplicación es <code>INTERNET</code>.</li>
+    </ul>
+
+    <h2>6. Conservación y eliminación de cuenta y datos</h2>
+    <p>
+      Puedes eliminar tu cuenta y tus datos asociados en cualquier momento directamente desde la aplicación: abre <strong>Hogar → «Eliminar mi cuenta y datos»</strong>.
+    </p>
+    <p>
+      También puedes consultar los detalles y solicitar la eliminación vía web desde nuestra página de <a href="delete-account.html">Eliminación de cuenta y datos</a>.
+    </p>
+
+    <footer>
+      FamilyTeam — Tareas de casa con igualdad · Contacto: <a href="mailto:davidmaro28@gmail.com">davidmaro28@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>
